@@ -9,9 +9,10 @@
       e = "emacs";
       en = "emacs -nw";
       cls = "clear";
-      cat = "bash --plain";
+      cat = "bat --plain";
       mvc = "mullvad connect";
       mvd = "mullvad disconnect";
+      qwer = "sudo nixos-rebuild switch --flake ~/nix#yago";
     };
   };
 

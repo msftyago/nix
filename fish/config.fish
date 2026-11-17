@@ -1,3 +1,1 @@
-if status is-interactive
-    # Commands to run in interactive sessions can go here
-end
+/nix/store/6l0bhncfizqnw7r2kyc43rrk77y9pkl4-home-manager-files/.config/fish/config.fish

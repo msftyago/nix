@@ -1,10 +1,19 @@
 { pkgs, ... }: {
   environment.systemPackages = with pkgs; [
+    # Xmonad
+    dmenu
+    picom
+    trayer
+    xmobar
+    haskell-language-server
+    
+    # All
     nh
     lf
     git
     ghc
     bat
+    aha
     vim
     meow
     tmux

@@ -29,9 +29,7 @@
   home-manager = {
     extraSpecialArgs = {inherit inputs;};
     backupFileExtension = "backup";
-    users = {
-      yago = import ../home.nix;
-    };
+    users.yago = import ../home.nix;
   };
 
   programs.nix-ld.enable = true;
@@ -103,23 +101,41 @@
     useXkbConfig = true; # use xkb.options in tty.
   };
 
-  # X11
-  services.xserver.enable = true;
-  services.xserver = {
-    xkb.layout = "us";
-    xkb.variant = "";
-  };
-
   # Configure keymap in X11
   # services.xserver.xkb.layout = "us";
   # services.xserver.xkb.options = "eurosign:e,caps:escape";
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
+  services = {
+    xserver = {
+      enable = true;
+      xkb.layout = "us";
+      xkb.variant = "";
+      windowManager = {
+        xmonad = {
+          enable = true;
+          enableContribAndExtras = true;
+        };
+        dwm = {
+          enable = true;
+        };
+      };
+    };
 
-  # KDE
-  services.displayManager.sddm.enable = true;
-  services.desktopManager.plasma6.enable = true;
+    # Xmonad :: The Last Honest Window Manager
+    displayManager = {
+      # sessionCommands = ''
+      #   xwallpaper --zoom ~/Pictures/wallpapers/2018_Night_Sky_Festival-_Stargazing_in_the_Meadow_(30873574258).jpg
+      # '';
+      ly.enable  = true;
+    };
+    
+    # KDE :: 
+    # displayManager.sddm.enable = true;
+    # desktopManager.plasma6.enable = false;
+
+  };
 
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = true; # powers up the default Bluetooth controller on boot

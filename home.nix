@@ -12,6 +12,9 @@
 #     | '.    | '.
 #     '---'   '---'
 {
+  inputs,
+  ...
+}: {
   home.username = "yago";
   home.homeDirectory = "/home/yago";
 
@@ -21,8 +24,11 @@
   nixpkgs.config.allowUnfree = true;
 
   imports = [
+    inputs.nixmobar.homeModules.mainmodule
+    
     ./fish
     ./emacs/emacs.nix
+    ./xmonad/xmobar.nix
     ./home/packages.nix    
     # ./home/programs/kanata
   ];

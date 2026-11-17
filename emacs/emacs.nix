@@ -14,6 +14,7 @@
       cargo
       magit
       corfu
+      dante
       eping
       flymd
       #racer
