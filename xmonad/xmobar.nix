@@ -4,16 +4,16 @@
 {
   programs.nixmobar = {
     enable = true;
-    font = "Fira Code 13";
-    additionalFonts = [ "Fira Code 22" ];
-    bgColor = "#282A36";
-    fgColor = "#F8F8F2";
+    font = "Fira Code 8";
+    additionalFonts = [ "Fira Code 12" ];
+    bgColor = "dark red";
+    fgColor = "orange";
     textOffset = 2;
     verbose = true;
     allDesktops = true;
     lowerOnStart = true;
     overrideRedirect = true;
-    position = "BottomH 26";
+    position = "TopH 23";
     alpha = 200;
     alignSep = "}{";
     template = "<hspace=8/>%XMonadLog% }{ %load%|%disku%|%diskio%|<fc=#bd93f9><fn=1></fn></fc>%wifi_signal%|%dynnetwork%|<fc=#bd93f9><fn=1>󰈐</fn></fc>%cat0%|%multicoretemp%|%cpufreq%|%multicpu%|<fc=#bd93f9><fn=1></fn></fc>%kbd%|%memory% %swap%|%battery%|%alsa:default:Master%|<fc=#bd93f9><fn=1></fn></fc>%kernel_version%|%date%|%_XMONAD_TRAYPAD%";

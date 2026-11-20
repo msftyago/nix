@@ -27,7 +27,7 @@
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
 
-    nixmobar.url = "git+https://codeberg.org/xmobar/xmobar.git/?dir=nix";
+    # nixmobar.url = "git+https://codeberg.org/xmobar/xmobar.git/?dir=nix";
 
     # zen-browser.url = "github:youwen5/zen-browser-flake";
     # zen-browser.inputs.nixpkgs.follows = "nixpkgs";
@@ -49,7 +49,7 @@
   outputs = {
     self,
       nixpkgs,
-      nixmobar,
+      # nixmobar,
       home-manager,
       ...
   } @ inputs: let
@@ -97,7 +97,8 @@
 
     # Home manager
     homeConfigurations.yago = home-manager.lib.homeManagerConfiguration {
-      inherit system inputs nixmobar;
+      # inherit system inputs nixmobar;
+      inherit system;
       username = "yago";
       homeDirectory = "/home/yago";
       configuration = ./home.nix;

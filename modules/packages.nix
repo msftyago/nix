@@ -1,84 +1,86 @@
 { pkgs, ... }: {
   environment.systemPackages = with pkgs; [
     # Xmonad
-    dmenu
-    picom
-    trayer
-    xmobar
+    # xpdf
+    # dmenu
+    # picom
+    # trayer
+    # xmobar
+    xterm
     haskell-language-server
     
     # All
-    nh
     lf
-    git
-    ghc
-    bat
+    nh
     aha
+    bat
+    ghc
+    git
     vim
-    meow
-    tmux
-    spek
-    htop
-    tree
     btop
-    fish
     curl
+    fish
+    htop
+    meow
     nixd
+    spek
+    tmux
+    tree
     yazi
     emacs
     kitty
     oxker
     whois
-    ffmpeg
-    direnv
-    yt-dlp
-    cowsay
-    lolcat
     bottom
+    cowsay
+    direnv
+    ffmpeg
+    lolcat
     ntfs3g
-    csvlens
-    symbola
+    yt-dlp
     busybox
-    openocd
-    rustfmt
-    pkgconf
-    lazygit
-    wezterm
-    ripgrep
+    csvlens
     hasklig
-    onefetch
-    lemonade
-    powertop
-    wash-cli
+    lazygit
+    openocd
+    pkgconf
+    ripgrep
+    rustfmt
+    symbola
+    wezterm
     binsider
-    keycloak
-    pgadmin4
     firejail
+    keycloak
+    lemonade
+    onefetch
     pciutils
-    usbutils
+    powertop
     sqlx-cli
-    scope-tui
+    usbutils
+    wash-cli
     alejandra
     man-pages
-    postgresql
+    scope-tui
     font-alias
-    nixpkgs-fmt
+    postgresql
     ffmpeg-full
     inconsolata
+    nixpkgs-fmt
     wakatime-cli
     rust-analyzer
-    source-code-pro
+    gebaar-libinput
     man-pages-posix
     mullvad-browser
     mullvad-compass
-    gnome-disk-utility
+    source-code-pro
     bluez-experimental
-    nerd-fonts.zed-mono
+    gnome-disk-utility
     nerd-fonts._0xproto
+    nerd-fonts.zed-mono
     nerd-fonts.anonymice
     nerd-fonts.monaspace
-    nerd-fonts.liberation
     nerd-fonts.heavy-data
+    nerd-fonts.liberation
     python312Packages.pip
 
     netbird
@@ -100,18 +102,17 @@
       dig
       wget
       zeek
-      trippy
-      snicat
       netcat
+      snicat
+      trippy
       tshark
-      tcpdump
       nethack
+      tcpdump
       suricata
       bandwhich
       inetutils
 
       vlc
-      #nyxt
       anki
       gimp
       emacs
@@ -119,23 +120,23 @@
       #nheko
       #kicad
       #krita
-      docker
+      # docker
       #ardour
-      fractal
-      element
-      keymapp
       discord
+      element
+      # fractal
+      keymapp
       spotify
       #blender
-      obsidian
+      # obsidian
       #gccgo14
-      audacity
-      gns3-gui
+      # audacity
+      # gns3-gui
       #guitarix
       #openscad
       librewolf
       wireshark
-      dockerfmt
+      # dockerfmt
       #nerdfonts
       proton-vpn
       obs-studio
@@ -143,16 +144,15 @@
       thunderbird
       qbittorrent
       yandex-music
-      docker-compose
+      # docker-compose
       element-desktop
       telegram-desktop
-      jetbrains-toolbox
       #libsForQt5.kamoso
       #ciscoPacketTracer8
       #ciscoPacketTracer7
-      docker-color-output
+      # docker-color-output
       libreoffice-qt6-still
-      dockerfile-language-server
+      #dockerfile-language-server
 
       kdePackages.akregator
       kdePackages.alligator

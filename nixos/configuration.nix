@@ -112,28 +112,28 @@
       enable = true;
       xkb.layout = "us";
       xkb.variant = "";
-      windowManager = {
-        xmonad = {
-          enable = true;
-          enableContribAndExtras = true;
-        };
-        dwm = {
-          enable = true;
-        };
-      };
-    };
 
-    # Xmonad :: The Last Honest Window Manager
-    displayManager = {
-      # sessionCommands = ''
-      #   xwallpaper --zoom ~/Pictures/wallpapers/2018_Night_Sky_Festival-_Stargazing_in_the_Meadow_(30873574258).jpg
-      # '';
-      ly.enable  = true;
+      # Xmonad :: The Last Honest Window Manager
+    #   windowManager = {
+    #     xmonad = {
+    #       enable = true;
+    #       enableContribAndExtras = true;
+    #     };
+    #     dwm = {
+    #       enable = true;
+    #     };
+    #   };
+    # };
+    # displayManager = {
+    #   # sessionCommands = ''
+    #   #   xwallpaper --zoom ~/Pictures/wallpapers/2018_Night_Sky_Festival-_Stargazing_in_the_Meadow_(30873574258).jpg
+    #   # '';
+    #   ly.enable  = true;
     };
     
-    # KDE :: 
-    # displayManager.sddm.enable = true;
-    # desktopManager.plasma6.enable = false;
+    # KDE :: Kool Desktop Environment
+    displayManager.sddm.enable = true;
+    desktopManager.plasma6.enable = true;
 
   };
 

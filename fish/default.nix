@@ -8,6 +8,8 @@
     shellAliases = {
       e = "emacs";
       en = "emacs -nw";
+      ls = "ll";
+      ll = "lah";
       cls = "clear";
       cat = "bat --plain";
       mvc = "mullvad connect";

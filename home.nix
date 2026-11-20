@@ -24,11 +24,11 @@
   nixpkgs.config.allowUnfree = true;
 
   imports = [
-    inputs.nixmobar.homeModules.mainmodule
+    # inputs.nixmobar.homeModules.mainmodule
     
     ./fish
     ./emacs/emacs.nix
-    ./xmonad/xmobar.nix
+    # ./xmonad/xmobar.nix
     ./home/packages.nix    
     # ./home/programs/kanata
   ];

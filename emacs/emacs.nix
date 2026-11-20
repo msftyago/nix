@@ -9,7 +9,6 @@
       meow
       helm
       anzu
-      emms
       xclip
       cargo
       magit
@@ -39,6 +38,7 @@
       undohist
       wat-mode
       transwin
+      frameshot
       bluetooth
       toml-mode
       fish-mode

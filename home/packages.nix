@@ -7,7 +7,8 @@
     ./programs/obs
     # ./programs/zed
     ./programs/kitty
-    ./programs/vscode
+    # ./programs/vscode
+    ./programs/flameshot
   ];
   
   home.packages = with pkgs; [
