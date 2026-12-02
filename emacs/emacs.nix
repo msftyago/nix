@@ -9,6 +9,7 @@
       meow
       helm
       anzu
+      babel
       xclip
       cargo
       magit
@@ -52,6 +53,7 @@
       lsp-docker
       #ace-window
       wat-ts-mode
+      ledger-mode
       elune-theme
       dummyparens
       auto-org-md
@@ -68,7 +70,9 @@
       all-the-icons
       markdown-mode
       wakatime-mode
+      company-ledger
       pretty-symbols
+      flycheck-ledger
       #sideline-eglot
       cargo-transient
       dockerfile-mode
