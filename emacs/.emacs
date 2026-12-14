@@ -15,10 +15,13 @@
 (load-file "/home/yago/nix/emacs/infix.el")
 
 ;; Profile emacs startup
-(add-hook 'emacs-startup-hook (lambda () 
-(message "*** Emacs loaded in %s with %d garbage collections." (format "%.2f seconds" (float-time (time-subtract after-init-time before-init-time))
-			     ;; ($ ($ 1 + 2) * 3)
-			     ) gcs-done)))
+(add-hook
+ 'emacs-startup-hook
+ (lambda () 
+   (message "*** Emacs loaded in %s with %d garbage collections."
+	    (format "%.2f seconds"
+		    (float-time
+		     (time-subtract after-init-time before-init-time))) gcs-done)))
 
 ;; (use-package all-the-icons
 ;;   :if (display-graphic-p))
@@ -43,42 +46,51 @@
 ;; 	      (read-only-mode))))
 
 ;; tty
-(add-hook 'tty-setup-hook (lambda ()
-(set-face-background 'default "unspecified-bg")
-(set-face-background 'line-number "unspecified-bg")
-(set-face-background 'line-number-current-line "unspecified-bg")
-(set-face-background 'region "unspecified-bg")))
+(add-hook 'tty-setup-hook
+	  (lambda ()
+	    (set-face-background 'default "unspecified-bg")
+	    (set-face-background 'line-number "unspecified-bg")
+	    (set-face-background 'line-number-current-line "unspecified-bg")
+	    (set-face-background 'region "unspecified-bg")))
 
 (add-hook 'prog-mode-hook 'display-line-numbers-mode)
 (add-hook 'prog-mode-hook 'rainbow-delimiters-mode)
 (add-hook 'prog-mode-hook 'hs-minor-mode)
 (add-hook 'prog-mode-hook 'company-mode)
+;;                  |
+;;                  |______ FIXME: see: https://stackoverflow.com/questions/12631880/enabling-modes-in-emacs
 
+;; Org-mode
 (add-hook 'org-mode-hook 'company-mode)
 (add-hook 'org-mode-hook 'org-modern-mode)
+(add-hook 'org-mode-hook 'org-indent-mode)
 
 ;; (add-hook 'dired-mode-hook 'all-the-icons-dired-mode)
 
 (use-package nerd-icons-completion 
-:config ($ nerd-icons-completion-mode))
+  :config ($ nerd-icons-completion-mode))
 
 (use-package emacs 
-:init (global-set-key (kbd "C-=") 'text-scale-increase) 
-(global-set-key (kbd "C--") 'text-scale-decrease))
+  :init
+  (global-set-key (kbd "C-=") 'text-scale-increase) 
+  (global-set-key (kbd "C--") 'text-scale-decrease)
+  (global-set-key (kbd "<f5>") 'switch-to-buffer-other-tab)
+  (global-set-key [f7] 'company-clang))
+
 
 (defun duplicate-line() 
-$ interactive
-$ move-beginning-of-line 1
-$ kill-line
-$ yank
-$ open-line 1
-$ next-line 1
-$ yank)
+  $ interactive
+  $ move-beginning-of-line 1
+  $ kill-line
+  $ yank
+  $ open-line 1
+  $ next-line 1
+  $ yank)
 (global-set-key (kbd "C-^") 'duplicate-line)
 
 (use-package wakatime-mode 
-:ensure t 
-:config (global-wakatime-mode 1))
+  :ensure t 
+  :config (global-wakatime-mode 1))
 
 (require 'direnv)
 (global-set-key [f8] 'direnv-allow)
@@ -86,7 +98,7 @@ $ yank)
 ;; Avy
 (require 'avy)
 (use-package avy
-:bind ("C-x :" . avy-goto-end-of-line))
+  :bind ("C-x :" . avy-goto-end-of-line))
 
 ;; Make frames transparent (use pkgs.emacs-gtk)
 ;; (set-frame-parameter (selected-frame) 'alpha-background 93)
@@ -115,17 +127,17 @@ $ yank)
  '(menu-bar-mode nil) 
  '(mode-line-format
    '("%e" mode-line-front-space
-     (:propertize
-      (""
-       mode-line-mule-info
-       mode-line-client
-       mode-line-modified
-       mode-line-remote
-       mode-line-window-dedicated) 
-      display (min-width (6.0))) mode-line-frame-identification mode-line-buffer-identification "   " mode-line-position (project-mode-line project-mode-line-format) 
-      (vc-mode vc-mode) "  " mode-line-modes mode-line-misc-info)) 
+     $ :propertize
+      $ ""
+      mode-line-mule-info
+      mode-line-client
+      mode-line-modified
+      mode-line-remote
+      mode-line-window-dedicated
+      display $ min-width $ 6.0 mode-line-frame-identification mode-line-buffer-identification "   " mode-line-position (project-mode-line project-mode-line-format) 
+     $ vc-mode vc-mode "  " mode-line-modes mode-line-misc-info)) 
  '(mode-line-right-align-edge 'right-fringe) 
- '(newsticker-url-list '(("meow" "https://meow.uz/rss.xml" nil 86400 nil))) 
+ '(newsticker-url-list '($ "meow" "https://meow.uz/rss.xml" nil 86400 nil)) 
  '(package-selected-packages
    '(aggressive-indent
      all-the-icons
@@ -182,10 +194,11 @@ $ yank)
 
 (use-package wakatime-mode 
   :if (executable-find "wakatime-cli") 
-  :init (setq wakatime-api-key (let ((key-file "~/.secrets")) 
-				 (when (file-exists-p key-file) 
-				   (string-trim (with-temp-buffer (insert-file-contents key-file) 
-								  (buffer-string)))))) 
+  :init (setq wakatime-api-key
+	      (let
+		  ((key-file "~/.secrets")) 
+		(when (file-exists-p key-file) 
+		  $ string-trim $ with-temp-buffer $ insert-file-contents key-file $ buffer-string))) 
   :config (global-wakatime-mode))
 
 (custom-set-faces
@@ -193,7 +206,7 @@ $ yank)
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(default ((t (:inherit nil
+ '(default ((t $ :inherit nil
 			 :extend nil
 			 :stipple nil
 			 :background "#000000"
@@ -209,29 +222,39 @@ $ yank)
 			 :width normal
 			 :foundry nil
 			 ;; :family "DejaVu Sans Mono"))))
-			 :family "DeJavu Sans Mono"))))
- '(aw-mode-line-face ((t (:inherit modus-themes-bold
-				   :underline nil))))
- '(button ((t (:foreground "yellow"
-			   :underline "yellow")))) 
- '(compilation-line-number ((t nil))) 
- '(corfu-bar ((t (:background "white")))) 
- '(corfu-border ((t (:background "dark red")))) 
- '(corfu-default ((t (:inherit modus-themes-fixed-pitch 
-			       :background "black"))))
- '(cursor ((t (:background "red")))) 
- '(custom-button-mouse ((t (:inherit variable-pitch 
-				     :background "dark magenta" 
-				     :foreground "#ffffff" 
-				     :box (:line-width (1 . 1) 
-						       :color "#646464" 
-						       :style released-button))))) 
- '(custom-link ((t (:inherit link)))) 
- '(custom-state ((t (:foreground "green yellow")))) 
- '(custom-visibility ((t (:inherit link 
-				   :foreground "yellow" 
-				   :underline nil 
-				   :height 0.8)))) 
+			 :family "DeJavu Sans Mono")))
+ '(aw-mode-line-face ((t $ :inherit modus-themes-bold
+				   :underline nil)))
+ '(button
+   ((t $ :foreground "yellow"
+		    :underline "yellow"))) 
+ '(compilation-line-number
+   ((t nil))) 
+ '(corfu-bar
+   ((t $ :background "white"))) 
+ '(corfu-border
+   ((t $ :background "dark red")))
+ '(corfu-default
+   ((t $ :inherit modus-themes-fixed-pitch 
+		 :background "black")))
+ '(cursor
+   ((t (:background "red")))) 
+ '(custom-button-mouse
+   ((t (:inherit variable-pitch 
+		 :background "dark magenta" 
+		 :foreground "#ffffff" 
+		 :box (:line-width (1 . 1) 
+				   :color "#646464" 
+				   :style released-button))))) 
+ '(custom-link
+   ((t (:inherit link)))) 
+ '(custom-state
+   ((t (:foreground "green yellow")))) 
+ '(custom-visibility
+   ((t (:inherit link 
+		 :foreground "yellow" 
+		 :underline nil 
+		 :height 0.8)))) 
  '(fringe ((t (:background "#080808" 
 			   :foreground "#ffffff")))) 
  '(lazy-highlight ((t (:background "DarkOrange1" 
@@ -357,9 +380,6 @@ $ yank)
   (add-to-list 'dabbrev-ignored-buffer-modes 'tags-table-mode))
 
 
-(use-package emacs
-  :init
-  (global-set-key [f7] 'company-clang))
 
 ;; Racer {via company}
 (require 'company-racer)

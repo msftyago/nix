@@ -2,7 +2,7 @@
 {
   programs.emacs = {
     enable = true;
-    extraPackages = epkgs: with epkgs; [
+    extraPackages = epkgs: with epkgs; [     
       ah
       avy
       kkp
@@ -40,12 +40,14 @@
       wat-mode
       transwin
       frameshot
+      elisp-def
       bluetooth
       toml-mode
       fish-mode
       scopeline
       grip-mode
       pdf-tools
+      #elisp-ffi
       #netrunner
       docker-cli
       org-modern
@@ -58,18 +60,20 @@
       dummyparens
       auto-org-md
       wat-ts-mode
+      markdownfmt
       #achievements
       cabledolphin
       esmond-theme
       lsp-treemacs
       mermaid-mode
       ffmpeg-utils
+      markdown-toc
       ffmpeg-player
       company-racer
-      # elisp-autofmt
       all-the-icons
       markdown-mode
       wakatime-mode
+      markdown-soma
       company-ledger
       pretty-symbols
       flycheck-ledger
@@ -101,6 +105,11 @@
       nixos-options
       pretty-sha-path
 
+      # C/C++
+      clang-capf
+      company-c-headers
+      flycheck-google-cpplint
+      
       # Treemacs
       treemacs-tab-bar
       # treemacs-nerd-icons
@@ -115,6 +124,7 @@
       # Haskell
       lsp-haskell
       haskell-mode
+      nix-haskell-mode
       haskell-tab-indent
     ];
   };

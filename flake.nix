@@ -11,9 +11,13 @@
 
   description = "yago's flake configuration";
 
-  nixConfig.experimental-features = ["nix-command" "flakes"];
+  nixConfig = {
+    # extra-substituters = [ "https://cache.xinux.uz" ];
+    # extra-trusted-public-keys = [ "cache.xinux.uz:BXCrtqejFjWzWEB9YuGB7X2MV4ttBur1N8BkwQRdH+0=" ];
+    experimental-features = ["nix-command" "flakes"];
+  };
 
-  inputs = {
+  inputs = {                    
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
 
     zed-extensions.url = "github:DuskSystems/nix-zed-extensions";

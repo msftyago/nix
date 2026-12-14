@@ -29,6 +29,7 @@
     yazi
     emacs
     kitty
+    clang
     oxker
     whois
     bottom
@@ -38,6 +39,7 @@
     lolcat
     ntfs3g
     yt-dlp
+    nixfmt
     busybox
     csvlens
     hasklig
@@ -48,6 +50,7 @@
     rustfmt
     symbola
     wezterm
+    graphviz
     binsider
     firejail
     keycloak
@@ -58,6 +61,7 @@
     sqlx-cli
     usbutils
     wash-cli
+    #bsd-games
     alejandra
     man-pages
     scope-tui

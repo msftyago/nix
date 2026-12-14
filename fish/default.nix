@@ -8,7 +8,6 @@
     shellAliases = {
       e = "emacs";
       en = "emacs -nw";
-      ls = "ls -lah";
       cls = "clear";
       cat = "bat --plain";
       mvc = "mullvad connect";
@@ -20,6 +19,8 @@
   home.packages = with pkgs; [
     fzf
     grc
+    fish-lsp
+    
     fishPlugins.done
     fishPlugins.grc
     fishPlugins.pisces
