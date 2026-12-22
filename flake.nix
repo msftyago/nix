@@ -12,8 +12,8 @@
   description = "yago's flake configuration";
 
   nixConfig = {
-    # extra-substituters = [ "https://cache.xinux.uz" ];
-    # extra-trusted-public-keys = [ "cache.xinux.uz:BXCrtqejFjWzWEB9YuGB7X2MV4ttBur1N8BkwQRdH+0=" ];
+    extra-substituters = [ "https://cache.xinux.uz" ];
+    extra-trusted-public-keys = [ "cache.xinux.uz:BXCrtqejFjWzWEB9YuGB7X2MV4ttBur1N8BkwQRdH+0=" ];
     experimental-features = ["nix-command" "flakes"];
   };
 
@@ -48,12 +48,16 @@
       url = "path:/home/yago/dev/uzinfocom/modules";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    kotiba.url = "path:/home/yago/dev/uzinfocom/kotiba";
+    kotiba.inputs.nixpkgs.follows = "nixpkgs";
 };
 
   outputs = {
     self,
       nixpkgs,
       # nixmobar,
+      kotiba,
       home-manager,
       ...
   } @ inputs: let
@@ -95,6 +99,7 @@
         inherit self inputs pkgsWithOverlays;
       };
     };
+    
     home.packages = with pkgs; [
       tex
     ];

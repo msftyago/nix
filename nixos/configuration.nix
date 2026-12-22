@@ -1,39 +1,36 @@
-# https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
-#       _  _______  ______  ____    _________  _  _______________
-#      / |/ /  _/ |/_/ __ \/ __/___/ ___/ __ \/ |/ / __/  _/ ___/
-#     /    // /_>  </ /_/ /\ \/___/ /__/ /_/ /    / _/_/ // (_ /
-#    /_/|_/___/_/|_|\____/___/    \___/\____/_/|_/_/ /___/\___/
-#
 {
   inputs,
   lib,
   pkgs,
   ...
-}: {
+}:
+{
   imports = [
     inputs.home-manager.nixosModules.home-manager
     ./hardware-configuration.nix
     ../modules/packages.nix
     ./parts/firefox.nix
     ./parts/mullvad.nix
+    ./parts/haskell.nix
     ./parts/audio.nix
     ./parts/game.nix
+    ./parts/nix.nix
     ./parts/pkt.nix
   ];
 
-  # CVE-2026-31431 patch
+  # CVE-2026-31431
   boot.kernelPackages = lib.mkIf (lib.versionOlder pkgs.linux.version "6.18.22") (
     lib.mkDefault pkgs.linuxPackages_6_18
   );
 
   home-manager = {
-    extraSpecialArgs = {inherit inputs;};
+    extraSpecialArgs = { inherit inputs; };
     backupFileExtension = "backup";
     users.yago = import ../home.nix;
   };
 
   programs.nix-ld.enable = true;
-  
+
   nixpkgs.config.permittedInsecurePackages = [
     "olm-3.2.16"
   ];
@@ -44,7 +41,7 @@
   };
 
   virtualisation.docker.enable = true;
-  
+
   services.udev = {
     extraRules = ''
       # KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{serial}=="*vial:f64c2b3c*", MODE="0660", TAG+="uaccess", TAG+="udev-acl"
@@ -89,7 +86,10 @@
 
   networking.hostName = "nix";
 
-  nix.settings.experimental-features = ["nix-command" "flakes"];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   networking.networkmanager.enable = true;
 
@@ -114,23 +114,23 @@
       xkb.variant = "";
 
       # Xmonad :: The Last Honest Window Manager
-    #   windowManager = {
-    #     xmonad = {
-    #       enable = true;
-    #       enableContribAndExtras = true;
-    #     };
-    #     dwm = {
-    #       enable = true;
-    #     };
-    #   };
-    # };
-    # displayManager = {
-    #   # sessionCommands = ''
-    #   #   xwallpaper --zoom ~/Pictures/wallpapers/2018_Night_Sky_Festival-_Stargazing_in_the_Meadow_(30873574258).jpg
-    #   # '';
-    #   ly.enable  = true;
+      #   windowManager = {
+      #     xmonad = {
+      #       enable = true;
+      #       enableContribAndExtras = true;
+      #     };
+      #     dwm = {
+      #       enable = true;
+      #     };
+      #   };
+      # };
+      # displayManager = {
+      #   # sessionCommands = ''
+      #   #   xwallpaper --zoom ~/Pictures/wallpapers/2018_Night_Sky_Festival-_Stargazing_in_the_Meadow_(30873574258).jpg
+      #   # '';
+      #   ly.enable  = true;
     };
-    
+
     # KDE :: Kool Desktop Environment
     displayManager.sddm.enable = true;
     desktopManager.plasma6.enable = true;
@@ -145,7 +145,7 @@
   # users.extraGroups.vboxusers.members = ["yago"];
   # virtualisation.virtualbox.host.enableExtensionPack = true;
   # virtualisation.virtualbox.guest.enable = true;
-  
+
   nixpkgs.config.allowUnfree = true;
 
   # programs.mtr.enable = true;

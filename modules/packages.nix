@@ -6,6 +6,7 @@
     # picom
     # trayer
     # xmobar
+    # ghc
     xterm
     haskell-language-server
     
@@ -14,8 +15,6 @@
     nh
     aha
     bat
-    ghc
-    git
     vim
     btop
     curl
@@ -32,6 +31,7 @@
     clang
     oxker
     whois
+    ngrok
     bottom
     cowsay
     direnv
@@ -155,7 +155,6 @@
       #ciscoPacketTracer8
       #ciscoPacketTracer7
       # docker-color-output
-      libreoffice-qt6-still
       #dockerfile-language-server
 
       kdePackages.akregator

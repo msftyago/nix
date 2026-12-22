@@ -8,6 +8,7 @@
     shellAliases = {
       e = "emacs";
       en = "emacs -nw";
+      gs = "git status";
       cls = "clear";
       cat = "bat --plain";
       mvc = "mullvad connect";
